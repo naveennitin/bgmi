@@ -1,151 +1,117 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>BGMI Tournament </title>
+  <title>BGMI Tournament - Landing Page</title>
   <style>
-    :root{
-      --accent:#ffcc00;
-      --dark:rgba(0,0,0,0.6);
-      --glass: rgba(255,255,255,0.06);
+    :root {
+      --accent: #ffcc00;
+      --dark: rgba(0, 0, 0, 0.6);
+      --glass: rgba(255, 255, 255, 0.06);
       --white: #ffffff;
-      --shadow: 0 8px 24px rgba(0,0,0,0.45);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: linear-gradient(180deg,#0f1724 0%, #0b1220 100%);
-      color:var(--white);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      min-height:100vh;
-      padding:24px;
+      background: linear-gradient(180deg, #0f1724 0%, #0b1220 100%);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
     }
 
-    .card{
-      width:100%;
-      max-width:980px;
-      border-radius:12px;
-      overflow:hidden;
-      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
-      box-shadow:var(--shadow);
-      border:1px solid rgba(255,255,255,0.03);
+    .card {
+      width: 100%;
+      max-width: 980px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.25));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.03);
     }
 
-    .hero{
-      position:relative;
-      width:100%;
-      background:#111;
+    .overlay {
+      padding: 28px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45));
+      text-align: center;
     }
 
-    /* Replace 'ad-image.jpg' with your actual file name */
-    .hero img{
-      display:block;
-      width:100%;
-      height:auto;
-      object-fit:cover;
-      vertical-align:middle;
-    }
-
-    .overlay{
-      position:absolute;
-      inset:0;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:16px;
-      padding:28px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
-      text-align:center;
-    }
-
-    .cta{
-      display:inline-block;
+    .cta {
+      display: inline-block;
       background: linear-gradient(90deg, #ff8a00, #ffd700);
-      color:#0b0b0b;
-      font-weight:700;
-      padding:16px 28px;
-      border-radius:8px;
-      text-decoration:none;
-      font-size:1.25rem;
-      box-shadow:0 6px 18px rgba(255,170,0,0.18);
-      border:2px solid rgba(0,0,0,0.08);
-      transition:transform .14s ease, box-shadow .14s ease;
+      color: #0b0b0b;
+      font-weight: 700;
+      padding: 16px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 18px rgba(255, 170, 0, 0.18);
+      border: 2px solid rgba(0, 0, 0, 0.08);
+      transition: transform .14s ease, box-shadow .14s ease;
     }
-    .cta:active{transform:translateY(1px)}
-    .cta:hover{transform:translateY(-4px); box-shadow:0 14px 30px rgba(255,170,0,0.18)}
+    .cta:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(255, 170, 0, 0.18); }
 
-    .headline{
-      font-size:1.6rem;
-      font-weight:800;
-      letter-spacing:0.6px;
-      color:var(--white);
-      text-shadow:0 4px 18px rgba(0,0,0,0.6);
+    .headline {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
     }
 
-    .sub{
-      margin-top:6px;
-      font-size:0.98rem;
+    .sub {
+      margin-top: 6px;
+      font-size: 0.98rem;
       color: #f1f5f9;
-      max-width:860px;
-      line-height:1.45;
-      text-shadow:0 3px 12px rgba(0,0,0,0.45);
     }
 
-    .info{
-      padding:20px 28px 32px;
-      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
-      color:#e6eef8;
+    .info {
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+      color: #e6eef8;
     }
-    .info p{
-      margin:0 0 10px 0;
-      font-size:1rem;
-      line-height:1.45;
+    .info p {
+      margin: 0 0 10px 0;
+      font-size: 1rem;
     }
 
-    .features{
+    .features {
       display:flex;
       gap:12px;
       flex-wrap:wrap;
       margin-top:12px;
     }
-    .feature{
-      background:var(--glass);
+    .feature {
+      background: var(--glass);
       padding:10px 14px;
       border-radius:8px;
       font-weight:600;
       color:#fff;
-      font-size:0.95rem;
     }
-
-    @media (max-width:640px){
-      .headline{font-size:1.2rem}
-      .cta{font-size:1rem; padding:12px 18px}
-      .overlay{padding:18px}
+    
+    @media (max-width:640px) {
+      .headline { font-size:1.2rem; }
+      .cta { font-size:1rem; padding:12px; }
     }
   </style>
 </head>
 <body>
   <div class="card" role="main">
-    <div class="hero">
-      <!-- Put the provided photo file in the same folder and rename as ad-image.jpg (or change src) -->
-      <img src="ad-image.jpg" alt="BGMI Tournament Ad">
-      <div class="overlay" aria-hidden="false">
-        <div class="headline">bgmi tournament k liye click karo</div>
-        <!--https://t.me/m/bDVXilCyZTY1 -->
-        <a class="cta" href="">Click Karein</a>
-        <div class="sub">Agar aap tournament join karna chahte hain to abhi click karein — prizes, competitive matches aur dhamakedaar action aapka intezaar kar raha hai!</div>
-      </div>
+    <div class="overlay" aria-hidden="false">
+      <div class="headline">Join the BGMI Tournament Now!</div>
+      <a class="cta" href="https://t.me/m/bDVXilCyZTY1">Click Here</a>
+      <div class="sub">If you want to join the tournament, click the link above — exciting prizes and competitive matches await you!</div>
     </div>
-<p style="font-weight:800; font-size:1.05rem; color:var(--accent);">BGMI Tournaments — Jaldi Karo, Jagah Limited!</p>
-      <p>Rozana matches, solo/duo/squad formats, fair matchmaking aur tezi se payout. Chahe aap casual player ho ya pro, yahan sabke liye mauka hai apni skill dikhane ka aur bade prize pools jeetne ka.</p>
+
+    <div class="info">
+      <p style="font-weight:800; font-size:1.05rem; color:var(--accent);">BGMI Tournaments — Limited Spots Available!</p>
+      <p>Join daily matches in solo/duo/squad formats with fair matchmaking and quick payouts. Whether you're a casual player or a pro, this is your chance to showcase your skills and win big prize pools!</p>
 
       <div class="features" aria-hidden="true">
-        <div class="feature">Free  Paid Events</div>
+        <div class="feature">Free & Paid Events</div>
         <div class="feature">Instant Results</div>
         <div class="feature">Big Prize Pools</div>
         <div class="feature">Solo / Duo / Squad Modes</div>
@@ -154,4 +120,3 @@
   </div>
 </body>
 </html>
-    <div class="info">
